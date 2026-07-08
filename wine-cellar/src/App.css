@@ -1,0 +1,142 @@
+.display-card-container {
+	display: flex;
+	justify-content: center;
+	gap: 24px;
+	margin: 24px auto;
+	flex-wrap: wrap;
+}
+
+.display-card {
+	background: var(--social-bg);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 16px 32px;
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	min-width: 180px;
+}
+
+.display-card h2 {
+	font-size: 16px;
+	margin-bottom: 4px;
+	opacity: 0.8;
+}
+
+.display-card h3 {
+	font-size: 28px;
+	margin: 0;
+	color: var(--text-h);
+}
+
+.dashboard-panel {
+	background: var(--social-bg);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	padding: 24px;
+	margin: 0 0 32px;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.dashboard-panel input[type='text'] {
+	width: 100%;
+	max-width: 320px;
+	padding: 8px 12px;
+	margin-bottom: 16px;
+	border-radius: 6px;
+	border: 1px solid var(--border);
+	background: var(--bg);
+	color: var(--text-h);
+}
+
+.wine-table {
+	width: 100%;
+	border-collapse: collapse;
+	text-align: left;
+}
+
+.wine-table th,
+.wine-table td {
+	padding: 8px 12px;
+	border-bottom: 1px solid var(--border);
+}
+
+.wine-table th {
+	color: #fff;
+	font-weight: 600;
+}
+
+.wine-table td {
+	color: #fff;
+}
+
+.pagination {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+	margin-top: 16px;
+}
+
+.pagination button {
+	padding: 6px 16px;
+	border-radius: 6px;
+	border: 1px solid var(--border);
+	background: var(--bg);
+	color: var(--text-h);
+	cursor: pointer;
+}
+
+.pagination button:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.dashboard-filters {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	flex-wrap: wrap;
+	margin-bottom: 16px;
+	color: #fff;
+}
+
+.dashboard-filters input[type='text'] {
+	margin-bottom: 0;
+}
+
+.subtype-toggle {
+	display: inline-flex;
+	background: var(--bg);
+	border: 1px solid var(--border);
+	border-radius: 20px;
+	padding: 2px;
+}
+
+.subtype-toggle button {
+	padding: 4px 14px;
+	border: none;
+	border-radius: 18px;
+	background: transparent;
+	color: #fff;
+	cursor: pointer;
+	font-size: 13px;
+	opacity: 0.5;
+	transition:
+		opacity 0.15s,
+		background 0.15s;
+}
+
+.subtype-toggle button.active {
+	background: var(--social-bg);
+	opacity: 1;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+header h1,
+header h2 {
+	color: white;
+}
