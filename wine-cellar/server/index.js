@@ -28,6 +28,7 @@ app.use((req, res) => {
 			headers: {
 				Authorization: `Bearer ${API_KEY}`,
 				'Content-Type': 'application/json',
+				'Accept-Language': req.headers['accept-language'] || 'en',
 			},
 		},
 		(upstreamRes) => {

@@ -74,6 +74,7 @@ export default function Dashboard({ wineList }: DashboardProps) {
 					{pageResults.map((wine) => (
 						<WineInfo
 							key={wine.id}
+							id={wine.id}
 							name={wine.display_name}
 							color={wine.color}
 							subtype={wine.sub_type}

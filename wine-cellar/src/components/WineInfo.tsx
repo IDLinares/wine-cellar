@@ -1,4 +1,7 @@
+import { useNavigate } from 'react-router-dom';
+
 interface WineInfoProps {
+	id: number;
 	name: string;
 	color: string;
 	subtype: string;
@@ -6,9 +9,10 @@ interface WineInfoProps {
 	region: string;
 }
 
-export default function WineInfo({ name, color, subtype, producer, region }: WineInfoProps) {
+export default function WineInfo({ id, name, color, subtype, producer, region }: WineInfoProps) {
+	const navigate = useNavigate();
 	return (
-		<tr className="wine-row">
+		<tr className="wine-row" onClick={() => navigate(`/wineDetails/${id}`)} style={{ cursor: 'pointer' }}>
 			<td>{name}</td>
 			<td>{color}</td>
 			<td>{subtype}</td>

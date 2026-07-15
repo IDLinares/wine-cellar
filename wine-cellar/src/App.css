@@ -1,3 +1,44 @@
+.app-layout {
+	display: flex;
+	flex-direction: row;
+	min-height: 100vh;
+	padding: 0 24px;
+}
+
+.sidebar {
+	background: rgba(95, 25, 38, 0.7);
+	width: 250px;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 24px 16px;
+	box-sizing: border-box;
+	flex-shrink: 0;
+	color: var(--text-h);
+}
+
+.sidebar a {
+	color: var(--text-h);
+	font-size: 28px;
+	text-decoration: none;
+	padding: 28px 16px;
+	border-radius: 8px;
+}
+
+.sidebar h2 {
+	font-size: 32px;
+}
+
+.sidebar a:hover {
+	background: var(--social-bg);
+}
+
+.main-content {
+	flex: 1;
+	min-width: 0;
+}
+
 .display-card-container {
 	display: flex;
 	justify-content: center;
@@ -28,6 +69,51 @@
 	color: var(--text-h);
 }
 
+.chart-card-container {
+	display: flex;
+	justify-content: center;
+	gap: 24px;
+	margin: 24px auto;
+	flex-wrap: wrap;
+}
+
+.chart-card {
+	background: var(--social-bg);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 16px 20px 20px;
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	width: 500px;
+}
+
+.chart-card h2 {
+	font-size: 16px;
+	margin: 0 0 12px;
+	opacity: 0.8;
+}
+
+.wine-detail-container {
+	background: var(--social-bg);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	padding: 24px;
+	margin: 0px 32px;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.wine-detail-container p {
+	text-align: left;
+	font-size: 18px;
+	line-height: 175%;
+	color: white;
+}
+
 .dashboard-panel {
 	background: var(--social-bg);
 	border: 1px solid var(--border);
@@ -53,14 +139,25 @@
 
 .wine-table {
 	width: 100%;
-	border-collapse: collapse;
+	table-layout: fixed;
+	border-collapse: separate;
+	border-spacing: 0 8px;
 	text-align: left;
 }
+
+.wine-table th:nth-child(1) { width: 30%; }
+.wine-table th:nth-child(2) { width: 10%; }
+.wine-table th:nth-child(3) { width: 12%; }
+.wine-table th:nth-child(4) { width: 28%; }
+.wine-table th:nth-child(5) { width: 20%; }
 
 .wine-table th,
 .wine-table td {
 	padding: 8px 12px;
 	border-bottom: 1px solid var(--border);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
 .wine-table th {
@@ -70,6 +167,12 @@
 
 .wine-table td {
 	color: #fff;
+}
+
+.wine-row:hover {
+	transform: translateY(-2px);
+	box-shadow: var(--shadow);
+	cursor: pointer;
 }
 
 .pagination {
@@ -106,6 +209,11 @@
 
 .dashboard-filters input[type='text'] {
 	margin-bottom: 0;
+}
+
+.dashboard-filters input[type='checkbox'],
+.dashboard-filters label {
+	cursor: pointer;
 }
 
 .subtype-toggle {

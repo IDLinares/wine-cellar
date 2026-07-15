@@ -2,17 +2,18 @@ import { useState, useEffect } from 'react';
 import DisplayCard from './components/DisplayCard';
 import Dashboard from './components/Dashboard';
 import './App.css';
+import Sidebar from './components/Sidebar';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL + '/';
 
-interface Producer {
+export interface Producer {
 	id: number;
 	name: string;
 	title: string | null;
 	display_name: string;
 }
 
-interface Region {
+export interface Region {
 	id: number;
 	name: string;
 	country: string;
@@ -51,7 +52,7 @@ function App() {
 	useEffect(() => {
 		const fetchAllWines = async () => {
 			try {
-				const response = await fetch(BASE_URL + 'wines?page=1500&per_page=100');
+				const response = await fetch(BASE_URL + 'wines?page=1&per_page=100');
 
 				if (!response.ok) {
 					throw new Error(`HTTP error! Status: ${response.status}`);
@@ -72,21 +73,17 @@ function App() {
 	const uniqueProducers = new Set(wineList?.data.map((w) => w.producer?.display_name)).size;
 
 	return (
-		<>
-			<header>
-				<h1>Wine Cellar</h1>
-				<h2>Welcome to the world of wine!</h2>
+		<div className="app-layout">
+			<main>
 				{error && <p className="error">{error}</p>}
 				<div className="display-card-container">
 					<DisplayCard title="Number of Wines" stat={wineList?.data.length || 0} />
 					<DisplayCard title="Number of Regions" stat={uniqueRegions} />
 					<DisplayCard title="Number of Producers" stat={uniqueProducers} />
 				</div>
-			</header>
-			<main>
 				<Dashboard wineList={wineList?.data ?? []} />
 			</main>
-		</>
+		</div>
 	);
 }
 
